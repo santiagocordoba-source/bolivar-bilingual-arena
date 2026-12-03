@@ -14,6 +14,136 @@
   const TIMER_RADIUS = 24;
   const TIMER_CIRCUMFERENCE = 2 * Math.PI * TIMER_RADIUS;
   const OPTION_KEYS = ['A', 'B', 'C', 'D'];
+  const LANG_STORAGE_KEY = 'bolivar_arena_lang';
+
+  const UI_STRINGS = {
+    es: {
+      pageTitle: 'Bolívar Bilingual Arena — Agilidad Bilingüe EN ↔ ES',
+      langGroupAria: 'Idioma de la interfaz',
+      soundToggleAria: 'Activar o desactivar efectos de sonido',
+      soundToggleTitle: 'Atajo: tecla M',
+      soundOn: 'Sonido ON',
+      soundMuted: 'Silenciado',
+      startSubtitle: 'Entrena tu agilidad mental bilingüe con <strong>12 desafíos</strong> cronometrados sobre expresiones idiomáticas (<em>idioms</em>) y vocabulario académico avanzado.',
+      specQuestions: 'Preguntas',
+      specPerRound: 'Por reto',
+      specMix: 'Idioms & Académico',
+      modeHeading: 'Selecciona la dirección del desafío',
+      modeEnEsTitle: 'Inglés a Español',
+      modeEnEsDesc: 'Lee el término o idiom en inglés y elige su significado preciso en español.',
+      modeEsEnTitle: 'Español a Inglés',
+      modeEsEnDesc: 'Identifica la expresión o palabra académica equivalente en inglés.',
+      btnStart: 'Comenzar Arena',
+      keyboardHint: 'Atajos: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>A</kbd>–<kbd>D</kbd> responder · <kbd>Enter</kbd> avanzar · <kbd>M</kbd> silenciar',
+      hudScore: 'Puntaje',
+      hudStreak: 'Racha',
+      timerAria: 'Tiempo restante',
+      progressFormat: (curr, total) => `Pregunta ${curr} / ${total}`,
+      catAcademic: 'Vocabulario Académico',
+      catIdiom: 'Idiom',
+      hintEnEs: 'Traduce al español',
+      hintEsEn: 'Traduce al inglés',
+      feedbackCorrect: (pts) => `¡Correcto! +${pts} pts`,
+      feedbackTimeout: '¡Tiempo agotado! Racha reiniciada',
+      feedbackWrong: 'Respuesta incorrecta',
+      btnNext: 'Siguiente Pregunta',
+      btnSeeResults: 'Ver Resultados',
+      btnQuit: '← Cambiar modo / Salir',
+      resultTitle: '¡Arena Completada!',
+      resScore: 'Puntaje Total',
+      resCorrect: 'Aciertos',
+      resAccuracy: 'Precisión',
+      resStreak: 'Mejor Racha',
+      reviewHeading: 'Repaso de la partida',
+      avgTimeFormat: (sec) => `Promedio: ${sec}s`,
+      reviewTimeout: '⏱ Tiempo agotado',
+      reviewWrong: '✕ Incorrecta',
+      reviewCorrectPrefix: 'Respuesta correcta:',
+      btnRestart: 'Jugar de Nuevo',
+      btnChangeMode: 'Cambiar Modo',
+      tiers: {
+        legend: {
+          badge: 'Leyenda Bilingüe',
+          subtitle: 'Dominio sobresaliente de idioms y léxico académico bajo presión.'
+        },
+        strategist: {
+          badge: 'Estratega Académico',
+          subtitle: 'Gran agilidad bilingüe. Estás listo para debates y ensayos avanzados.'
+        },
+        solid: {
+          badge: 'Competidor Sólido',
+          subtitle: 'Buen progreso. Repasa los ítems marcados en rojo para subir tu racha.'
+        },
+        training: {
+          badge: 'En Entrenamiento',
+          subtitle: '¡Buen intento! Usa el repaso inferior y vuelve a intentarlo para mejorar tu tiempo.'
+        }
+      }
+    },
+    en: {
+      pageTitle: 'Bolívar Bilingual Arena — Bilingual Agility EN ↔ ES',
+      langGroupAria: 'Interface language',
+      soundToggleAria: 'Toggle sound effects',
+      soundToggleTitle: 'Shortcut: M key',
+      soundOn: 'Sound ON',
+      soundMuted: 'Muted',
+      startSubtitle: 'Train your bilingual agility with <strong>12 timed challenges</strong> covering idiomatic expressions (<em>idioms</em>) and advanced academic vocabulary.',
+      specQuestions: 'Questions',
+      specPerRound: 'Per round',
+      specMix: 'Idioms & Academic',
+      modeHeading: 'Choose challenge direction',
+      modeEnEsTitle: 'English to Spanish',
+      modeEnEsDesc: 'Read the English idiom or term and select its accurate Spanish meaning.',
+      modeEsEnTitle: 'Spanish to English',
+      modeEsEnDesc: 'Identify the equivalent English idiom or academic vocabulary word.',
+      btnStart: 'Start Arena',
+      keyboardHint: 'Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>Enter</kbd> next · <kbd>M</kbd> mute',
+      hudScore: 'Score',
+      hudStreak: 'Streak',
+      timerAria: 'Time remaining',
+      progressFormat: (curr, total) => `Question ${curr} / ${total}`,
+      catAcademic: 'Academic Vocabulary',
+      catIdiom: 'Idiom',
+      hintEnEs: 'Translate to Spanish',
+      hintEsEn: 'Translate to English',
+      feedbackCorrect: (pts) => `Correct! +${pts} pts`,
+      feedbackTimeout: 'Time is up! Streak reset',
+      feedbackWrong: 'Incorrect answer',
+      btnNext: 'Next Question',
+      btnSeeResults: 'See Results',
+      btnQuit: '← Change mode / Exit',
+      resultTitle: 'Arena Complete!',
+      resScore: 'Total Score',
+      resCorrect: 'Correct',
+      resAccuracy: 'Accuracy',
+      resStreak: 'Best Streak',
+      reviewHeading: 'Match Review',
+      avgTimeFormat: (sec) => `Average: ${sec}s`,
+      reviewTimeout: '⏱ Time is up',
+      reviewWrong: '✕ Incorrect',
+      reviewCorrectPrefix: 'Correct answer:',
+      btnRestart: 'Play Again',
+      btnChangeMode: 'Change Mode',
+      tiers: {
+        legend: {
+          badge: 'Bilingual Legend',
+          subtitle: 'Outstanding mastery of idioms and academic vocabulary under pressure.'
+        },
+        strategist: {
+          badge: 'Academic Strategist',
+          subtitle: 'Great bilingual agility. You are ready for advanced debates and essays.'
+        },
+        solid: {
+          badge: 'Solid Contender',
+          subtitle: 'Good progress. Review the items highlighted in red to boost your streak.'
+        },
+        training: {
+          badge: 'In Training',
+          subtitle: 'Nice try! Use the review list below and play again to improve your speed.'
+        }
+      }
+    }
+  };
 
   /**
    * 12 bidirectional High School items:
@@ -36,7 +166,8 @@
           'Revelar un secreto académico por accidente'
         ],
         correctIndex: 0,
-        explanation: '"Break the ice" significa aliviar la tensión inicial y facilitar la conversación en un grupo nuevo.'
+        explanation: '"Break the ice" significa aliviar la tensión inicial y facilitar la conversación en un grupo nuevo.',
+        explanationEn: '"Break the ice" means easing initial tension and starting friendly conversation in a new group.'
       },
       esToEn: {
         prompt: 'Romper el hielo',
@@ -48,7 +179,8 @@
           'Call it a day'
         ],
         correctIndex: 0,
-        explanation: '"Break the ice" equivale a romper el hielo: iniciar una interacción amigable cuando hay timidez o formalidad.'
+        explanation: '"Break the ice" equivale a romper el hielo: iniciar una interacción amigable cuando hay timidez o formalidad.',
+        explanationEn: '"Break the ice" matches "romper el hielo": kicking off friendly interaction when people feel shy or formal.'
       }
     },
     {
@@ -64,7 +196,8 @@
           'Exagerar un problema sin necesidad'
         ],
         correctIndex: 0,
-        explanation: '"Hit the nail on the head" describe dar en el clavo: expresar o identificar algo con total precisión.'
+        explanation: '"Hit the nail on the head" describe dar en el clavo: expresar o identificar algo con total precisión.',
+        explanationEn: '"Hit the nail on the head" means describing or identifying the exact point with complete precision.'
       },
       esToEn: {
         prompt: 'Dar en el clavo',
@@ -76,7 +209,8 @@
           'Pull someone’s leg'
         ],
         correctIndex: 0,
-        explanation: '"Hit the nail on the head" se usa cuando alguien acierta de lleno en el punto central de un asunto.'
+        explanation: '"Hit the nail on the head" se usa cuando alguien acierta de lleno en el punto central de un asunto.',
+        explanationEn: '"Hit the nail on the head" is used when someone gets right to the core truth of an issue.'
       }
     },
     {
@@ -92,7 +226,8 @@
           'Trabajar bajo demasiada presión académica'
         ],
         correctIndex: 0,
-        explanation: '"Under the weather" es una expresión común para decir que alguien se siente decaído o algo enfermo.'
+        explanation: '"Under the weather" es una expresión común para decir que alguien se siente decaído o algo enfermo.',
+        explanationEn: '"Under the weather" is a common idiom meaning someone feels slightly ill or unwell.'
       },
       esToEn: {
         prompt: 'Sentirse indispuesto / algo enfermo',
@@ -104,7 +239,8 @@
           'In hot water'
         ],
         correctIndex: 0,
-        explanation: '"Under the weather" expresa malestar físico leve o indisposición sin sonar demasiado clínico.'
+        explanation: '"Under the weather" expresa malestar físico leve o indisposición sin sonar demasiado clínico.',
+        explanationEn: '"Under the weather" expresses mild physical discomfort or feeling unwell without sounding overly clinical.'
       }
     },
     {
@@ -120,7 +256,8 @@
           'Respetar estrictamente cada norma del laboratorio'
         ],
         correctIndex: 0,
-        explanation: '"Cut corners" significa hacer algo rápido o barato saltándose pasos necesarios, afectando el resultado.'
+        explanation: '"Cut corners" significa hacer algo rápido o barato saltándose pasos necesarios, afectando el resultado.',
+        explanationEn: '"Cut corners" means doing something quickly or cheaply by skipping essential steps, hurting quality.'
       },
       esToEn: {
         prompt: 'Tomar atajos sacrificando la calidad',
@@ -132,7 +269,8 @@
           'Touch base'
         ],
         correctIndex: 0,
-        explanation: '"Cut corners" advierte sobre omitir procedimientos clave por prisa o comodidad, reduciendo la calidad.'
+        explanation: '"Cut corners" advierte sobre omitir procedimientos clave por prisa o comodidad, reduciendo la calidad.',
+        explanationEn: '"Cut corners" warns against skipping key procedures for speed or ease, lowering overall quality.'
       }
     },
     {
@@ -148,7 +286,8 @@
           'De manera repentina e inesperada'
         ],
         correctIndex: 0,
-        explanation: '"Once in a blue moon" indica que un evento ocurre con poquísima frecuencia.'
+        explanation: '"Once in a blue moon" indica que un evento ocurre con poquísima frecuencia.',
+        explanationEn: '"Once in a blue moon" indicates that an event happens very rarely.'
       },
       esToEn: {
         prompt: 'Muy de vez en cuando / rara vez',
@@ -160,7 +299,8 @@
           'At the drop of a hat'
         ],
         correctIndex: 0,
-        explanation: '"Once in a blue moon" describe hechos excepcionales que suceden muy esporádicamente.'
+        explanation: '"Once in a blue moon" describe hechos excepcionales que suceden muy esporádicamente.',
+        explanationEn: '"Once in a blue moon" describes exceptional events that happen only very sporadically.'
       }
     },
     {
@@ -176,7 +316,8 @@
           'Aislarse del equipo para trabajar solo'
         ],
         correctIndex: 0,
-        explanation: '"Think outside the box" invita a proponer soluciones originales rompiendo esquemas tradicionales.'
+        explanation: '"Think outside the box" invita a proponer soluciones originales rompiendo esquemas tradicionales.',
+        explanationEn: '"Think outside the box" encourages proposing original solutions by breaking traditional patterns.'
       },
       esToEn: {
         prompt: 'Pensar de forma creativa e innovadora',
@@ -188,7 +329,8 @@
           'Get cold feet'
         ],
         correctIndex: 0,
-        explanation: '"Think outside the box" significa abordar un problema desde una perspectiva fresca e ingeniosa.'
+        explanation: '"Think outside the box" significa abordar un problema desde una perspectiva fresca e ingeniosa.',
+        explanationEn: '"Think outside the box" means tackling a problem from a fresh, inventive perspective.'
       }
     },
     {
@@ -204,7 +346,8 @@
           'Controversial / difícil de comprobar'
         ],
         correctIndex: 0,
-        explanation: '"Ubiquitous" (del latín ubique) describe algo omnipresente o que se encuentra en todos lados al mismo tiempo.'
+        explanation: '"Ubiquitous" (del latín ubique) describe algo omnipresente o que se encuentra en todos lados al mismo tiempo.',
+        explanationEn: '"Ubiquitous" (from Latin ubique) describes something omnipresent or found everywhere at once.'
       },
       esToEn: {
         prompt: 'Ubicuo / omnipresente',
@@ -216,7 +359,8 @@
           'Obscure'
         ],
         correctIndex: 0,
-        explanation: '"Ubiquitous" es el adjetivo académico preciso para indicar presencia generalizada en todo entorno.'
+        explanation: '"Ubiquitous" es el adjetivo académico preciso para indicar presencia generalizada en todo entorno.',
+        explanationEn: '"Ubiquitous" is the precise academic adjective for widespread presence across every environment.'
       }
     },
     {
@@ -232,7 +376,8 @@
           'Duplicar / repetir un procedimiento'
         ],
         correctIndex: 0,
-        explanation: '"Mitigate" significa atenuar o hacer menos severo el efecto negativo de un fenómeno o riesgo.'
+        explanation: '"Mitigate" significa atenuar o hacer menos severo el efecto negativo de un fenómeno o riesgo.',
+        explanationEn: '"Mitigate" means to lessen or make the negative impact of a phenomenon or risk less severe.'
       },
       esToEn: {
         prompt: 'Mitigar / atenuar un impacto',
@@ -244,7 +389,8 @@
           'Proliferate'
         ],
         correctIndex: 0,
-        explanation: '"Mitigate" significa suavizar o disminuir un perjuicio; su antónimo directo en ensayos suele ser "exacerbate".'
+        explanation: '"Mitigate" significa suavizar o disminuir un perjuicio; su antónimo directo en ensayos suele ser "exacerbate".',
+        explanationEn: '"Mitigate" means to reduce harm; its direct academic antonym in essays is often "exacerbate".'
       }
     },
     {
@@ -260,7 +406,8 @@
           'Coherente / ordenado con lógica clara'
         ],
         correctIndex: 0,
-        explanation: '"Ambiguous" señala falta de precisión: una frase o dato puede entenderse de varias formas distintas.'
+        explanation: '"Ambiguous" señala falta de precisión: una frase o dato puede entenderse de varias formas distintas.',
+        explanationEn: '"Ambiguous" signals lack of precision: a statement or claim can be interpreted in more than one way.'
       },
       esToEn: {
         prompt: 'Ambiguo / poco claro',
@@ -272,7 +419,8 @@
           'Unanimous'
         ],
         correctIndex: 0,
-        explanation: '"Ambiguous" describe ideas imprecisas con múltiples interpretaciones posibles.'
+        explanation: '"Ambiguous" describe ideas imprecisas con múltiples interpretaciones posibles.',
+        explanationEn: '"Ambiguous" describes imprecise phrasing or ideas open to multiple interpretations.'
       }
     },
     {
@@ -288,7 +436,8 @@
           'Estático / que permanece sin evolución'
         ],
         correctIndex: 0,
-        explanation: '"Resilient" describe la capacidad de resistir perturbaciones y recuperarse con eficacia.'
+        explanation: '"Resilient" describe la capacidad de resistir perturbaciones y recuperarse con eficacia.',
+        explanationEn: '"Resilient" describes the ability to withstand disruption and recover effectively.'
       },
       esToEn: {
         prompt: 'Resiliente / capaz de recuperarse',
@@ -300,7 +449,8 @@
           'Negligible'
         ],
         correctIndex: 0,
-        explanation: '"Resilient" aplica tanto a ecosistemas como a personas o sistemas que superan la adversidad.'
+        explanation: '"Resilient" aplica tanto a ecosistemas como a personas o sistemas que superan la adversidad.',
+        explanationEn: '"Resilient" applies to ecosystems, individuals, or systems able to bounce back from adversity.'
       }
     },
     {
@@ -316,7 +466,8 @@
           'Subjetivo / dependiente de gustos personales'
         ],
         correctIndex: 0,
-        explanation: '"Empirical" refiere al conocimiento validado mediante datos medibles, observación o experimento.'
+        explanation: '"Empirical" refiere al conocimiento validado mediante datos medibles, observación o experimento.',
+        explanationEn: '"Empirical" refers to knowledge verified through measurable data, observation, or experimentation.'
       },
       esToEn: {
         prompt: 'Empírico / basado en evidencia observable',
@@ -328,7 +479,8 @@
           'Superficial'
         ],
         correctIndex: 0,
-        explanation: '"Empirical" distingue aquello comprobado en la práctica frente a lo puramente teórico o conjetural.'
+        explanation: '"Empirical" distingue aquello comprobado en la práctica frente a lo puramente teórico o conjetural.',
+        explanationEn: '"Empirical" distinguishes claims verified through observation from purely theoretical guesses.'
       }
     },
     {
@@ -344,7 +496,8 @@
           'Impulsivo / decidido sin evaluar consecuencias'
         ],
         correctIndex: 0,
-        explanation: '"Pragmatic" describe una postura realista orientada a lo que funciona de manera práctica en un contexto dado.'
+        explanation: '"Pragmatic" describe una postura realista orientada a lo que funciona de manera práctica en un contexto dado.',
+        explanationEn: '"Pragmatic" describes a realistic approach focused on practical, workable outcomes.'
       },
       esToEn: {
         prompt: 'Pragmático / práctico y realista',
@@ -356,7 +509,8 @@
           'Dogmatic'
         ],
         correctIndex: 0,
-        explanation: '"Pragmatic" valora la utilidad real y la viabilidad por encima de la teoría pura.'
+        explanation: '"Pragmatic" valora la utilidad real y la viabilidad por encima de la teoría pura.',
+        explanationEn: '"Pragmatic" prioritizes practical usefulness and feasibility over abstract theory.'
       }
     }
   ];
@@ -379,6 +533,11 @@
     btnSoundToggle: document.getElementById('btn-sound-toggle'),
     soundIcon: document.getElementById('sound-icon'),
     soundLabel: document.getElementById('sound-label'),
+    langToggle: document.getElementById('lang-toggle'),
+    langButtons: Array.from(document.querySelectorAll('.lang-btn[data-lang]')),
+    startSubtitle: document.getElementById('start-subtitle'),
+    keyboardHint: document.getElementById('keyboard-hint'),
+    i18nNodes: Array.from(document.querySelectorAll('[data-i18n]')),
 
     progressLabel: document.getElementById('progress-label'),
     progressFill: document.getElementById('progress-fill'),
@@ -416,7 +575,18 @@
 
   // ==================== GAME STATE ====================
 
+  let savedLang = 'es';
+  try {
+    const storedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (storedLang === 'en' || storedLang === 'es') {
+      savedLang = storedLang;
+    }
+  } catch (_err) {
+    savedLang = 'es';
+  }
+
   const state = {
+    uiLang: savedLang,
     mode: 'en-es',
     activeScreen: 'start',
     deck: [],
@@ -426,6 +596,7 @@
     streak: 0,
     bestStreak: 0,
     isAnswered: false,
+    lastResolution: null,
     questionStartMs: 0,
     lastUrgentSecond: null,
     timerId: null,
@@ -493,10 +664,13 @@
       if (!dom.btnSoundToggle) {
         return;
       }
+      const dict = UI_STRINGS[state.uiLang];
       dom.btnSoundToggle.classList.toggle('is-muted', muted);
       dom.btnSoundToggle.setAttribute('aria-pressed', String(!muted));
+      dom.btnSoundToggle.setAttribute('aria-label', dict.soundToggleAria);
+      dom.btnSoundToggle.setAttribute('title', dict.soundToggleTitle);
       dom.soundIcon.textContent = muted ? '🔇' : '🔊';
-      dom.soundLabel.textContent = muted ? 'Silenciado' : 'Sonido ON';
+      dom.soundLabel.textContent = muted ? dict.soundMuted : dict.soundOn;
     }
 
     function toggle() {
@@ -557,6 +731,7 @@
 
     return {
       toggle,
+      syncToggleUI,
       isMuted: () => muted,
       playClick,
       playStart,
@@ -567,6 +742,72 @@
       playFinish
     };
   })();
+
+  // ==================== BILINGUAL UI ENGINE (ES / EN) ====================
+
+  function getStrings() {
+    return UI_STRINGS[state.uiLang] || UI_STRINGS.es;
+  }
+
+  function applyStaticTranslations() {
+    const dict = getStrings();
+    document.documentElement.lang = state.uiLang;
+    document.title = dict.pageTitle;
+
+    if (dom.langToggle) {
+      dom.langToggle.setAttribute('aria-label', dict.langGroupAria);
+    }
+    dom.langButtons.forEach((btn) => {
+      const isActive = btn.dataset.lang === state.uiLang;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+
+    dom.i18nNodes.forEach((node) => {
+      const key = node.dataset.i18n;
+      if (Object.prototype.hasOwnProperty.call(dict, key)) {
+        node.textContent = dict[key];
+      }
+    });
+
+    if (dom.startSubtitle) {
+      dom.startSubtitle.innerHTML = dict.startSubtitle;
+    }
+    if (dom.keyboardHint) {
+      dom.keyboardHint.innerHTML = dict.keyboardHint;
+    }
+    if (dom.timerWrapper) {
+      dom.timerWrapper.setAttribute('aria-label', dict.timerAria);
+    }
+
+    sound.syncToggleUI();
+  }
+
+  function setUILanguage(lang) {
+    const nextLang = lang === 'en' ? 'en' : 'es';
+    if (nextLang === state.uiLang) {
+      return;
+    }
+    state.uiLang = nextLang;
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, nextLang);
+    } catch (_err) {
+      // Ignore storage errors
+    }
+
+    sound.playClick();
+    applyStaticTranslations();
+
+    if (state.activeScreen === 'game' && state.deck.length > 0) {
+      renderHud();
+      renderQuestionMeta();
+      if (state.isAnswered && state.lastResolution) {
+        renderFeedbackContent();
+      }
+    } else if (state.activeScreen === 'results') {
+      renderResultsContent();
+    }
+  }
 
   // ==================== UTILITIES ====================
 
@@ -615,7 +856,8 @@
         category: item.category,
         prompt: variant.prompt,
         context: variant.context,
-        explanation: variant.explanation,
+        explanationEs: variant.explanation,
+        explanationEn: variant.explanationEn,
         options: shuffledOptions.map((opt) => opt.text),
         correctIndex: correctPos
       };
@@ -691,6 +933,7 @@
     state.streak = 0;
     state.bestStreak = 0;
     state.isAnswered = false;
+    state.lastResolution = null;
     state.history = [];
 
     showScreen('game');
@@ -699,30 +942,37 @@
   }
 
   function renderHud() {
+    const dict = getStrings();
     const questionNumber = state.currentIndex + 1;
-    dom.progressLabel.textContent = `Pregunta ${questionNumber} / ${TOTAL_QUESTIONS}`;
+    dom.progressLabel.textContent = dict.progressFormat(questionNumber, TOTAL_QUESTIONS);
     dom.progressBarAria.setAttribute('aria-valuenow', String(questionNumber));
     dom.progressFill.style.width = `${(questionNumber / TOTAL_QUESTIONS) * 100}%`;
 
     const isEsToEn = state.mode === 'es-en';
     dom.hudModePill.textContent = isEsToEn ? 'ES → EN' : 'EN → ES';
     dom.hudModePill.classList.toggle('is-violet', isEsToEn);
-    dom.directionHint.textContent = isEsToEn ? 'Traduce al inglés' : 'Traduce al español';
+    dom.directionHint.textContent = isEsToEn ? dict.hintEsEn : dict.hintEnEs;
 
     dom.hudScore.textContent = String(state.score);
     dom.hudStreak.textContent = `🔥 ${state.streak}`;
     dom.streakPill.classList.toggle('is-hot', state.streak >= 2);
   }
 
+  function renderQuestionMeta() {
+    const dict = getStrings();
+    const question = state.deck[state.currentIndex];
+    const isAcademic = question.category === 'Academic';
+    dom.badgeCategory.textContent = isAcademic ? dict.catAcademic : dict.catIdiom;
+    dom.badgeCategory.classList.toggle('is-academic', isAcademic);
+  }
+
   function renderCurrentQuestion() {
     const question = state.deck[state.currentIndex];
     state.isAnswered = false;
+    state.lastResolution = null;
 
     renderHud();
-
-    const isAcademic = question.category === 'Academic';
-    dom.badgeCategory.textContent = isAcademic ? 'Vocabulario Académico' : 'Idiom';
-    dom.badgeCategory.classList.toggle('is-academic', isAcademic);
+    renderQuestionMeta();
 
     dom.questionPrompt.textContent = question.prompt;
     dom.questionContext.textContent = question.context;
@@ -822,23 +1072,37 @@
       timeSpentSec: elapsedSec
     });
 
+    state.lastResolution = { isCorrect, isTimeout, pointsEarned };
+
     // Show immediate feedback banner
+    renderFeedbackContent();
+    dom.feedbackPanel.hidden = false;
+  }
+
+  function renderFeedbackContent() {
+    if (!state.lastResolution) {
+      return;
+    }
+    const dict = getStrings();
+    const question = state.deck[state.currentIndex];
+    const { isCorrect, isTimeout, pointsEarned } = state.lastResolution;
+
     dom.feedbackPanel.classList.remove('is-correct', 'is-wrong');
     dom.feedbackPanel.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
     dom.feedbackIcon.textContent = isCorrect ? '✓' : '✕';
 
     if (isCorrect) {
-      dom.feedbackTitle.textContent = `¡Correcto! +${pointsEarned} pts`;
+      dom.feedbackTitle.textContent = dict.feedbackCorrect(pointsEarned);
     } else if (isTimeout) {
-      dom.feedbackTitle.textContent = '¡Tiempo agotado! Racha reiniciada';
+      dom.feedbackTitle.textContent = dict.feedbackTimeout;
     } else {
-      dom.feedbackTitle.textContent = 'Respuesta incorrecta';
+      dom.feedbackTitle.textContent = dict.feedbackWrong;
     }
 
-    dom.feedbackExplanation.textContent = question.explanation;
+    dom.feedbackExplanation.textContent =
+      state.uiLang === 'en' ? question.explanationEn : question.explanationEs;
     dom.btnNextLabel.textContent =
-      state.currentIndex === TOTAL_QUESTIONS - 1 ? 'Ver Resultados' : 'Siguiente Pregunta';
-    dom.feedbackPanel.hidden = false;
+      state.currentIndex === TOTAL_QUESTIONS - 1 ? dict.btnSeeResults : dict.btnNext;
   }
 
   function advanceQuestion() {
@@ -858,37 +1122,23 @@
   // ==================== RESULTS SCREEN ====================
 
   function getPerformanceTier(accuracyPercent) {
+    const tiers = getStrings().tiers;
     if (accuracyPercent >= 90) {
-      return {
-        badge: 'Leyenda Bilingüe',
-        subtitle: 'Dominio sobresaliente de idioms y léxico académico bajo presión.'
-      };
+      return tiers.legend;
     }
     if (accuracyPercent >= 75) {
-      return {
-        badge: 'Estratega Académico',
-        subtitle: 'Gran agilidad bilingüe. Estás listo para debates y ensayos avanzados.'
-      };
+      return tiers.strategist;
     }
     if (accuracyPercent >= 50) {
-      return {
-        badge: 'Competidor Sólido',
-        subtitle: 'Buen progreso. Repasa los ítems marcados en rojo para subir tu racha.'
-      };
+      return tiers.solid;
     }
-    return {
-      badge: 'En Entrenamiento',
-      subtitle: '¡Buen intento! Usa el repaso inferior y vuelve a intentarlo para mejorar tu tiempo.'
-    };
+    return tiers.training;
   }
 
-  function renderResults() {
-    clearActiveTimer();
-    showScreen('results');
-
+  function renderResultsContent() {
+    const dict = getStrings();
     const accuracy = Math.round((state.correctCount / TOTAL_QUESTIONS) * 100);
     const tier = getPerformanceTier(accuracy);
-    sound.playFinish(accuracy);
     const totalTime = state.history.reduce((sum, entry) => sum + entry.timeSpentSec, 0);
     const avgTime = state.history.length > 0 ? totalTime / state.history.length : 0;
 
@@ -898,7 +1148,7 @@
     dom.resCorrect.textContent = `${state.correctCount} / ${TOTAL_QUESTIONS}`;
     dom.resAccuracy.textContent = `${accuracy}%`;
     dom.resBestStreak.textContent = `🔥 ${state.bestStreak}`;
-    dom.resAvgTime.textContent = `Promedio: ${avgTime.toFixed(1)}s`;
+    dom.resAvgTime.textContent = dict.avgTimeFormat(avgTime.toFixed(1));
 
     dom.reviewList.innerHTML = '';
     state.history.forEach((entry) => {
@@ -917,14 +1167,14 @@
       if (entry.isCorrect) {
         statusSpan.textContent = `✓ ${entry.timeSpentSec.toFixed(1)}s`;
       } else if (entry.isTimeout) {
-        statusSpan.textContent = '⏱ Tiempo agotado';
+        statusSpan.textContent = dict.reviewTimeout;
       } else {
-        statusSpan.textContent = '✕ Incorrecta';
+        statusSpan.textContent = dict.reviewWrong;
       }
 
       const answerDiv = document.createElement('div');
       answerDiv.className = 'review-item__answer';
-      answerDiv.textContent = `Respuesta correcta: ${entry.correctOption}`;
+      answerDiv.textContent = `${dict.reviewCorrectPrefix} ${entry.correctOption}`;
 
       topRow.appendChild(promptSpan);
       topRow.appendChild(statusSpan);
@@ -932,6 +1182,15 @@
       li.appendChild(answerDiv);
       dom.reviewList.appendChild(li);
     });
+  }
+
+  function renderResults() {
+    clearActiveTimer();
+    showScreen('results');
+
+    const accuracy = Math.round((state.correctCount / TOTAL_QUESTIONS) * 100);
+    sound.playFinish(accuracy);
+    renderResultsContent();
   }
 
   function quitToStart() {
@@ -948,6 +1207,12 @@
     });
   });
 
+  dom.langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setUILanguage(btn.dataset.lang);
+    });
+  });
+
   if (dom.btnSoundToggle) {
     dom.btnSoundToggle.addEventListener('click', sound.toggle);
   }
@@ -956,6 +1221,8 @@
   dom.btnQuit.addEventListener('click', quitToStart);
   dom.btnRestart.addEventListener('click', startGame);
   dom.btnChangeMode.addEventListener('click', quitToStart);
+
+  applyStaticTranslations();
 
   document.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) {
